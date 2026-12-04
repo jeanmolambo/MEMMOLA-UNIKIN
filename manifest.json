@@ -1,0 +1,22 @@
+{
+  "name": "MEDMOLA — Faculté de Médecine UNIKIN",
+  "short_name": "MEDMOLA",
+  "description": "Portail d'étude, syllabi PDF, vidéos et QCM pour les étudiants en médecine de l'UNIKIN.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f766e",
+  "theme_color": "#0d9488",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "images/unikin.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "images/unikin.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
