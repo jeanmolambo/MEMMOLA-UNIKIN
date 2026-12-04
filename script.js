@@ -321,14 +321,59 @@ function afficherCours() {
 if (rechercheCours) rechercheCours.addEventListener("input", afficherCours);
 if (filtrePromotion) filtrePromotion.addEventListener("change", afficherCours);
 if (filtreEtatRevision) filtreEtatRevision.addEventListener("change", afficherCours);
-
 // =========================================================
-// 3. LECTURE DU PDF DANS LA MODALE + BOUTON RÉVISÉ
+// 3. LECTURE UNIVERSELLE DU PDF (PC & TÉLÉPHONE SANS TÉLÉCHARGEMENT)
 // =========================================================
 const fenetreCours = document.getElementById("fenetreCours");
 const btnFermerModale = document.getElementById("btnFermerModale");
 const btnMarquerRevise = document.getElementById("btnMarquerRevise");
+const canvasPdf = document.getElementById("canvasPdfMobile");
+const infoPagePdf = document.getElementById("infoPagePdf");
+const btnPagePrec = document.getElementById("btnPagePrec");
+const btnPageSuiv = document.getElementById("btnPageSuiv");
+
 let coursOuvertActuel = null;
+let documentPdfCharge = null;
+let numeroPageActuelle = 1;
+
+if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cloudflare.com";
+}
+
+function afficherPagePdf(numPage) {
+    if (!documentPdfCharge || !canvasPdf) return;
+    infoPagePdf.textContent = "Page " + numPage + " / " + documentPdfCharge.numPages;
+
+    documentPdfCharge.getPage(numPage).then(function(page) {
+        const echelle = 1.5;
+        const viewport = page.getViewport({ scale: echelle });
+        const contexte = canvasPdf.getContext("2d");
+
+        canvasPdf.height = viewport.height;
+        canvasPdf.width = viewport.width;
+
+        page.render({
+            canvasContext: contexte,
+            viewport: viewport
+        });
+    });
+}
+
+if (btnPagePrec) {
+    btnPagePrec.addEventListener("click", function() {
+        if (numeroPageActuelle <= 1) return;
+        numeroPageActuelle--;
+        afficherPagePdf(numeroPageActuelle);
+    });
+}
+
+if (btnPageSuiv) {
+    btnPageSuiv.addEventListener("click", function() {
+        if (!documentPdfCharge || numeroPageActuelle >= documentPdfCharge.numPages) return;
+        numeroPageActuelle++;
+        afficherPagePdf(numeroPageActuelle);
+    });
+}
 
 function actualiserBoutonRevision() {
     if (!btnMarquerRevise || !coursOuvertActuel) return;
@@ -347,17 +392,10 @@ if (btnMarquerRevise) {
         if (!coursOuvertActuel) return;
         const titre = coursOuvertActuel.titre;
         const index = coursRevises.indexOf(titre);
+        if (index === -1) coursRevises.push(titre);
+        else coursRevises.splice(index, 1);
 
-        if (index === -1) {
-            coursRevises.push(titre);
-        } else {
-            coursRevises.splice(index, 1);
-        }
-
-        try {
-            localStorage.setItem("medmola_revises", JSON.stringify(coursRevises));
-        } catch (err) {}
-
+        try { localStorage.setItem("medmola_revises", JSON.stringify(coursRevises)); } catch (err) {}
         actualiserBoutonRevision();
         afficherCours();
     });
@@ -370,20 +408,30 @@ function ouvrirFicheCours(cours) {
     document.getElementById("modaleDetails").textContent = cours.details;
     document.getElementById("modaleAstuce").textContent = cours.astuce;
 
-    const visionneuse = document.getElementById("visionneusePdf");
-    if (visionneuse) visionneuse.src = cours.fichierPdf;
-
     document.getElementById("lienOuvrirPdf").href = cours.fichierPdf;
     document.getElementById("lienTelechargerPdf").href = cours.fichierPdf;
 
     actualiserBoutonRevision();
     if (fenetreCours) fenetreCours.style.display = "flex";
+
+    // Charger le PDF directement dans la page (compatible mobile & hors ligne)
+    documentPdfCharge = null;
+    numeroPageActuelle = 1;
+    if (infoPagePdf) infoPagePdf.textContent = "Chargement du PDF...";
+
+    if (window.pdfjsLib) {
+        pdfjsLib.getDocument(cours.fichierPdf).promise.then(function(pdf) {
+            documentPdfCharge = pdf;
+            afficherPagePdf(1);
+        }).catch(function() {
+            if (infoPagePdf) infoPagePdf.textContent = "Utilisez le bouton Télécharger ci-dessous.";
+        });
+    }
 }
 
 function fermerFicheCours() {
     if (fenetreCours) fenetreCours.style.display = "none";
-    const visionneuse = document.getElementById("visionneusePdf");
-    if (visionneuse) visionneuse.src = "";
+    documentPdfCharge = null;
     coursOuvertActuel = null;
 }
 
@@ -393,6 +441,7 @@ if (fenetreCours) {
         if (e.target === fenetreCours) fermerFicheCours();
     });
 }
+
 // =========================================================
 // 5. QCM MÉDICAL COMPLET AVEC CHOIX DE LA MATIÈRE
 // =========================================================

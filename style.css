@@ -1097,3 +1097,76 @@ body.mode-sombre .carte-video {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     animation: flottementDoux 3s ease-in-out infinite;
 }
+/* ================= ADAPTATION MOBILE (SMARTPHONES) ================= */
+.controles-pdf-mobile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0f172a;
+    color: white;
+    padding: 8px 12px;
+    gap: 8px;
+}
+
+.controles-pdf-mobile button {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+#canvasPdfMobile {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: white;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .piste-defilement {
+        width: 135px; /* Réduit la piste sur téléphone pour laisser la place aux boutons */
+    }
+
+    .texte-defilement {
+        font-size: 15px;
+    }
+
+    .nav-profil {
+        margin-left: auto;
+        gap: 6px;
+    }
+
+    .nav-profil button {
+        padding: 6px 10px !important;
+        font-size: 12px !important;
+    }
+
+    .nav-liens {
+        order: 3; /* Place les liens de navigation sur une 2e ligne propre */
+        width: 100%;
+        justify-content: space-around;
+        border-top: 1px solid #e2e8f0;
+        padding-top: 8px;
+        gap: 8px;
+    }
+
+    body.mode-sombre .nav-liens {
+        border-top-color: #334155;
+    }
+
+    #applicationPrincipale {
+        padding-top: 105px; /* Ajuste l'espace sous la barre mobile à 2 lignes */
+    }
+
+    .titre-hero-anime {
+        font-size: 24px;
+    }
+
+    .img-hero-titre {
+        width: 40px;
+        height: 40px;
+    }
+}

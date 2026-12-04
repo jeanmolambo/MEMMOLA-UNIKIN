@@ -251,10 +251,14 @@ au moral.</span> </div>
                 <span id="modaleAstuce"></span>
             </div>
 
-            <div class="lecteur-pdf-conteneur">
-                <iframe id="visionneusePdf" src="" width="100%" height="450px" title="Lecture du syllabus PDF"></iframe>
-            </div>
-
+           <div class="lecteur-pdf-conteneur">
+    <div class="controles-pdf-mobile">
+        <button type="button" id="btnPagePrec">◀ Précédente</button>
+        <span id="infoPagePdf">Chargement du syllabus...</span>
+        <button type="button" id="btnPageSuiv">Suivante ▶</button>
+    </div>
+    <canvas id="canvasPdfMobile"></canvas>
+</div>
             <div class="actions-pdf">
                 <button type="button" id="btnMarquerRevise" class="btn-pdf btn-revision">✅ Marquer comme révisé</button>
                 <a id="lienOuvrirPdf" href="#" target="_blank" class="btn-pdf ouvrir">↗️ Plein écran</a>
@@ -262,6 +266,8 @@ au moral.</span> </div>
             </div>
         </div>
     </div>
+<script src="https://cloudflare.com"></script>
+<script src="script.js"></script>
 
     <script src="script.js"></script>
 </body>
