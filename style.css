@@ -1076,3 +1076,24 @@ body.mode-sombre .carte-video {
     background-color: #1e293b;
     color: #f1f5f9;
 }
+/* ================= INTÉGRATION DES 3 LOGOS (MEDMOLA, UNIKIN, STÉTHO) ================= */
+.img-logo-nav {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: white;
+    padding: 2px;
+}
+
+.img-hero-titre {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: contain;
+    background-color: white;
+    padding: 4px;
+    border: 2px solid #facc15;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    animation: flottementDoux 3s ease-in-out infinite;
+}

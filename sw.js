@@ -1,13 +1,14 @@
-const NOM_CACHE = "medmola-unikin-v1";
+const NOM_CACHE = "medmola-unikin-v2";
 const FICHIERS_A_SAUVEGARDER = [
     "./",
     "./index.html",
     "./style.css",
     "./script.js",
     "./manifest.json",
-    "./images/unikin.jpg"
+    "./images/logo_medmola.png",
+    "./images/blason_unikin.png",
+    "./images/stetho.png"
 ];
-
 // Installation et mise en cache des fichiers principaux
 self.addEventListener("install", function(event) {
     event.waitUntil(
