@@ -1994,7 +1994,25 @@ if ("serviceWorker" in navigator) {
 let evenementInstallation = null;
 const btnInstallerApp = document.getElementById("btnInstallerApp");
 
-// Détecter quand le téléphone autorise l'installation de l'application
+// Afficher le bouton d'installation dès le départ
+if (btnInstallerApp) {
+    btnInstallerApp.style.display = "inline-block";
+
+    btnInstallerApp.addEventListener("click", function() {
+        if (evenementInstallation) {
+            evenementInstallation.prompt();
+            evenementInstallation.userChoice.then(function(choix) {
+                if (choix.outcome === "accepted") {
+                    btnInstallerApp.style.display = "none";
+                }
+                evenementInstallation = null;
+            });
+        } else {
+            alert("📲 Pour installer MEDMOLA sur votre téléphone :\n\n• Sur Android (Chrome) : Appuyez sur les 3 points (⋮) en haut à droite > « Ajouter à l'écran d'accueil » ou « Installer l'application ».\n• Sur iPhone (Safari) : Appuyez sur le bouton Partager en bas > « Sur l'écran d'accueil ».");
+        }
+    });
+}
+
 window.addEventListener("beforeinstallprompt", function(e) {
     e.preventDefault();
     evenementInstallation = e;
@@ -2002,17 +2020,3 @@ window.addEventListener("beforeinstallprompt", function(e) {
         btnInstallerApp.style.display = "inline-block";
     }
 });
-
-if (btnInstallerApp) {
-    btnInstallerApp.addEventListener("click", function() {
-        if (!evenementInstallation) return;
-        evenementInstallation.prompt();
-        evenementInstallation.userChoice.then(function(choix) {
-            if (choix.outcome === "accepted") {
-                btnInstallerApp.style.display = "none";
-            }
-            evenementInstallation = null;
-        });
-    });
-}
-
