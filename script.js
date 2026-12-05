@@ -2352,233 +2352,128 @@ if (btnPartagerWhatsApp) {
     });
 }
 // =========================================================
-// 12. ATLAS ANATOMIQUE 3D INTERACTIF (OS, MUSCLES, ORGANES)
+// 12. ATLAS ANATOMIQUE INTERACTIF (100% HORS LIGNE)
 // =========================================================
-function initialiserAnatomie3D() {
-    const conteneur = document.getElementById("conteneurCanvas3D");
-    if (!conteneur || !window.THREE) return;
-
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, conteneur.clientWidth / conteneur.clientHeight, 0.1, 100);
-    camera.position.set(0, 1.2, 5.2);
-
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(conteneur.clientWidth, conteneur.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    conteneur.appendChild(renderer.domElement);
-
-    // Contrôles tactiles et souris 360°
-    let controls = null;
-    if (THREE.OrbitControls) {
-        controls = new THREE.OrbitControls(camera, renderer.domElement);
-        controls.target.set(0, 1.0, 0);
-        controls.enableDamping = true;
-        controls.minDistance = 2.2;
-        controls.maxDistance = 8.0;
-        controls.update();
-    }
-
-    // Éclairage médical studio
-    const lumiereAmbiante = new THREE.AmbientLight(0xffffff, 0.65);
-    scene.add(lumiereAmbiante);
-
-    const lumierePrincipale = new THREE.DirectionalLight(0xffffff, 0.9);
-    lumierePrincipale.position.set(3, 6, 4);
-    scene.add(lumierePrincipale);
-
-    const lumiereArriere = new THREE.DirectionalLight(0x38bdf8, 0.4);
-    lumiereArriere.position.set(-3, 2, -4);
-    scene.add(lumiereArriere);
-
-    // Matériaux anatomiques
-    const matOs = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 });
-    const matMuscle = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.6, transparent: true, opacity: 0.85 });
-    const matCoeur = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.35 });
-    const matPoumon = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.5, transparent: true, opacity: 0.85 });
-    const matFoie = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.4 });
-    const matCerveau = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.5 });
-
-    const objetsCliquables = [];
-
-    function ajouterStructure(geometrie, materiau, pos, rot, infos) {
-        const mesh = new THREE.Mesh(geometrie, materiau.clone());
-        mesh.position.set(pos[0], pos[1], pos[2]);
-        if (rot) mesh.rotation.set(rot[0], rot[1], rot[2]);
-        mesh.userData = infos;
-        mesh.userData.couleurOrigine = mesh.material.color.getHex();
-        scene.add(mesh);
-        objetsCliquables.push(mesh);
-        return mesh;
-    }
-
-    // --- 1. OSTÉOLOGIE (OS) ---
-    ajouterStructure(new THREE.SphereGeometry(0.32, 24, 24), matOs, [0, 2.55, 0], null, {
+const baseAnatomie = {
+    crane: {
         categorie: "Ostéologie (Crâne)",
         nom: "Crâne (Neurocrâne & Viscérocrâne)",
         description: "Boîte osseuse protégeant l'encéphale, formée par les os frontal, pariétaux, temporaux, occipital, sphénoïde et ethmoïde.",
         astuce: "Le ptérion est une zone fragile en regard de l'artère méningée moyenne (risque d'hématome extradural)."
-    });
-
-    ajouterStructure(new THREE.CylinderGeometry(0.07, 0.08, 1.35, 16), matOs, [0, 1.55, -0.18], null, {
-        categorie: "Ostéologie (Rachis)",
-        nom: "Colonne Vertébrale (Rachis)",
-        description: "Empilement de 33 à 34 vertèbres (7 cervicales, 12 thoraciques, 5 lombaires, sacrum et coccyx) protégeant la moelle épinière.",
-        astuce: "La ponction lombaire se réalise entre L3-L4 ou L4-L5 (ligne bi-iliaque) sous le cône terminal."
-    });
-
-    ajouterStructure(new THREE.CylinderGeometry(0.06, 0.05, 0.65, 16), matOs, [-0.68, 1.72, 0], [0, 0, 0.15], {
-        categorie: "Ostéologie (Membre Supérieur)",
-        nom: "Humérus Droit",
-        description: "Os long du bras articulé en haut avec la scapula (épaule) et en bas avec le radius et l'ulna (coude).",
-        astuce: "La fracture de la diaphyse humérale menace le nerf radial dans son sillon postérieur."
-    });
-
-    ajouterStructure(new THREE.CylinderGeometry(0.08, 0.07, 0.9, 16), matOs, [-0.25, 0.42, 0], null, {
-        categorie: "Ostéologie (Membre Inférieur)",
-        nom: "Fémur Droit",
-        description: "Os le plus long et le plus solide du squelette humain, formant le squelette de la cuisse.",
-        astuce: "La fracture du col fémoral chez le sujet âgé expose au risque de nécrose de la tête fémorale."
-    });
-
-    ajouterStructure(new THREE.CylinderGeometry(0.08, 0.07, 0.9, 16), matOs, [0.25, 0.42, 0], null, {
-        categorie: "Ostéologie (Membre Inférieur)",
-        nom: "Fémur Gauche",
-        description: "Os long de la cuisse gauche articulé avec l'acétabulum (hanche) en haut et le tibia/patella en bas.",
-        astuce: "L'angle d'inclinaison cervico-diaphysaire normal est d'environ 125° à 130°."
-    });
-
-    // --- 2. SPLANCHNOLOGIE (ORGANES) ---
-    ajouterStructure(new THREE.SphereGeometry(0.22, 20, 20), matCerveau, [0, 2.58, 0.02], null, {
+    },
+    cerveau: {
         categorie: "Neuroanatomie",
         nom: "Encéphale (Hémisphères Cérébraux)",
         description: "Centre de commande du système nerveux central divisé en lobes frontal, pariétal, temporal et occipital.",
         astuce: "L'aire motrice primaire se situe dans le gyrus précentral (lobe frontal), vascularisée par l'artère cérébrale moyenne."
-    });
-
-    ajouterStructure(new THREE.ConeGeometry(0.16, 0.30, 20), matCoeur, [0.06, 1.78, 0.12], [0.2, 0, -2.7], {
+    },
+    rachis: {
+        categorie: "Ostéologie (Rachis)",
+        nom: "Colonne Vertébrale (Rachis)",
+        description: "Empilement de 33 à 34 vertèbres (7 cervicales, 12 thoraciques, 5 lombaires, sacrum et coccyx) protégeant la moelle épinière.",
+        astuce: "La ponction lombaire se réalise entre L3-L4 ou L4-L5 (ligne bi-iliaque) sous le cône terminal."
+    },
+    humerus: {
+        categorie: "Ostéologie (Membre Supérieur)",
+        nom: "Humérus Droit",
+        description: "Os long du bras articulé en haut avec la scapula (épaule) et en bas avec le radius et l'ulna (coude).",
+        astuce: "La fracture de la diaphyse humérale menace le nerf radial dans son sillon postérieur."
+    },
+    femur_d: {
+        categorie: "Ostéologie (Membre Inférieur)",
+        nom: "Fémur Droit",
+        description: "Os le plus long et le plus solide du squelette humain, formant le squelette de la cuisse.",
+        astuce: "La fracture du col fémoral chez le sujet âgé expose au risque de nécrose de la tête fémorale."
+    },
+    femur_g: {
+        categorie: "Ostéologie (Membre Inférieur)",
+        nom: "Fémur Gauche",
+        description: "Os long de la cuisse gauche articulé avec l'acétabulum (hanche) en haut et le tibia/patella en bas.",
+        astuce: "L'angle d'inclinaison cervico-diaphysaire normal est d'environ 125° à 130°."
+    },
+    coeur: {
         categorie: "Splanchnologie Thoracique",
         nom: "Cœur (Médiastin Moyen)",
         description: "Pompe musculaire creuse à 4 cavités entourée du péricarde, assurant la circulation pulmonaire et systémique.",
         astuce: "L'apex cardiaque (choc de pointe) se projette au 5e espace intercostal gauche sur la ligne médio-claviculaire."
-    });
-
-    ajouterStructure(new THREE.SphereGeometry(0.23, 20, 20), matPoumon, [-0.24, 1.82, 0.02], null, {
+    },
+    poumon_d: {
         categorie: "Splanchnologie Thoracique",
         nom: "Poumon Droit (3 Lobes)",
         description: "Organe pair de l'hématose divisé en 3 lobes (supérieur, moyen, inférieur) par les scissures oblique et horizontale.",
         astuce: "La bronche souche droite est plus verticale et plus large : les corps étrangers inhalés y tombent plus souvent."
-    });
-
-    ajouterStructure(new THREE.SphereGeometry(0.22, 20, 20), matPoumon, [0.24, 1.82, 0.02], null, {
+    },
+    poumon_g: {
         categorie: "Splanchnologie Thoracique",
         nom: "Poumon Gauche (2 Lobes)",
         description: "Divisé en 2 lobes (supérieur avec la lingula, et inférieur) par une unique scissure oblique.",
         astuce: "Présente l'incisure cardiaque sur son bord antérieur."
-    });
-
-    ajouterStructure(new THREE.BoxGeometry(0.36, 0.18, 0.22), matFoie, [-0.14, 1.42, 0.10], [0, 0, -0.15], {
+    },
+    foie: {
         categorie: "Splanchnologie Abdominale",
         nom: "Foie (Hypochondre Droit)",
         description: "Plus volumineuse glande de l'organisme assurant la synthèse protéique, la détoxification et la sécrétion biliaire.",
         astuce: "Vascularisé par le pédicule hépatique (veine porte, artère hépatique propre et voie biliaire principale)."
-    });
-
-    // --- 3. MYOLOGIE (MUSCLES) ---
-    ajouterStructure(new THREE.BoxGeometry(0.26, 0.24, 0.12), matMuscle, [-0.22, 1.92, 0.24], null, {
+    },
+    pectoral: {
         categorie: "Myologie (Thorax)",
         nom: "Muscle Grand Pectoral Droit",
         description: "Muscle puissant de la paroi thoracique antérieure, adducteur et rotateur médial du bras.",
         astuce: "Innervé par les nerfs pectoraux latéral et médial issus du plexus brachial."
-    });
-
-    ajouterStructure(new THREE.CylinderGeometry(0.09, 0.08, 0.52, 16), matMuscle, [0.68, 1.72, 0.04], [0, 0, -0.15], {
+    },
+    biceps: {
         categorie: "Myologie (Membre Supérieur)",
         nom: "Muscle Biceps Brachial Gauche",
-        description: "Muscle de la loge antérieure du bras à deux chefs (long et court), principal supinateur de l'avant-bras et fléchisseur du coude.",
+        description: "Muscle de la loge antérieure du bras à deux chefs, principal supinateur de l'avant-bras et fléchisseur du coude.",
         astuce: "Innervé par le nerf musculocutané (racines C5–C6)."
-    });
-
-    ajouterStructure(new THREE.CylinderGeometry(0.14, 0.11, 0.78, 16), matMuscle, [-0.25, 0.45, 0.06], null, {
+    },
+    quadriceps: {
         categorie: "Myologie (Membre Inférieur)",
         nom: "Muscle Quadriceps Fémoral",
-        description: "Muscle le plus volumineux du corps humain (4 chefs : droit fémoral, vastes latéral, médial et intermédiaire), extenseur du genou.",
+        description: "Muscle le plus volumineux du corps humain (4 chefs), extenseur puissant du genou.",
         astuce: "Innervé par le nerf fémoral (L2–L4) ; son tendon englobe la patella."
+    }
+};
+
+function initialiserAtlasAnatomique() {
+    const zones = document.querySelectorAll(".zone-anat");
+    const boutonsCouches = document.querySelectorAll(".btn-couche-3d");
+    const couches = document.querySelectorAll(".couche-anatomie");
+
+    zones.forEach(function(zone) {
+        zone.addEventListener("click", function() {
+            zones.forEach(function(z) { z.style.filter = "none"; });
+            zone.style.filter = "drop-shadow(0 0 8px #facc15)";
+
+            const id = zone.getAttribute("data-id");
+            const infos = baseAnatomie[id];
+            if (!infos) return;
+
+            document.getElementById("badgeCategorie3D").textContent = infos.categorie;
+            document.getElementById("titreStructure3D").textContent = infos.nom;
+            document.getElementById("descStructure3D").textContent = infos.description;
+
+            const boiteAstuce = document.getElementById("astuceStructure3D");
+            const texteAstuce = document.getElementById("texteAstuce3D");
+            if (boiteAstuce && texteAstuce) {
+                boiteAstuce.style.display = "block";
+                texteAstuce.textContent = infos.astuce;
+            }
+        });
     });
 
-    // Gestion des filtres de couches (Tout / Os / Muscles / Organes)
-    const boutonsCouches = document.querySelectorAll(".btn-couche-3d");
     boutonsCouches.forEach(function(btn) {
         btn.addEventListener("click", function() {
             boutonsCouches.forEach(function(b) { b.classList.remove("actif"); });
             btn.classList.add("actif");
-            const couche = btn.getAttribute("data-couche");
+            const choix = btn.getAttribute("data-couche");
 
-            objetsCliquables.forEach(function(obj) {
-                const cat = obj.userData.categorie.toLowerCase();
-                if (couche === "tout") {
-                    obj.visible = true;
-                } else if (couche === "os") {
-                    obj.visible = cat.includes("ostéologie");
-                } else if (couche === "muscle") {
-                    obj.visible = cat.includes("myologie");
-                } else if (couche === "organe") {
-                    obj.visible = cat.includes("splanchnologie") || cat.includes("neuroanatomie");
-                }
+            couches.forEach(function(c) {
+                const type = c.getAttribute("data-type");
+                c.style.display = (choix === "tout" || choix === type) ? "inline" : "none";
             });
         });
     });
+}
 
-    // Détection du toucher / clic sur un élément 3D (Raycaster)
-    const raycaster = new THREE.Raycaster();
-    const pointeur = new THREE.Vector2();
-    let structureSelectionnee = null;
-
-    function detecterToucher3D(event) {
-        const rect = renderer.domElement.getBoundingClientRect();
-        const clientX = event.touches ? event.touches[0].clientX : event.clientX;
-const clientY = event.touches ? event.touches[0].clientY : event.clientY;
-pointeur.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-pointeur.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-raycaster.setFromCamera(pointeur, camera);
-const visibles = objetsCliquables.filter(function(o) { return o.visible; });
-const intersections = raycaster.intersectObjects(visibles);
-if (intersections.length > 0) {
-const objetTouche = intersections[0].object;
-// Restaurer la couleur de l'ancien objet sélectionné
-if (structureSelectionnee) {
-structureSelectionnee.material.color.setHex(structureSelectionnee.userData.couleurOrigine);
-}
-// Mettre en évidence en jaune or l'élément touché
-structureSelectionnee = objetTouche;
-objetTouche.material.color.setHex(0xfacc15);
-// Afficher la fiche médicale explicative
-const infos = objetTouche.userData;
-document.getElementById("badgeCategorie3D").textContent = infos.categorie;
-document.getElementById("titreStructure3D").textContent = infos.nom;
-document.getElementById("descStructure3D").textContent = infos.description;
-const boiteAstuce = document.getElementById("astuceStructure3D");
-const texteAstuce = document.getElementById("texteAstuce3D");
-if (boiteAstuce && texteAstuce) {
-boiteAstuce.style.display = "block";
-texteAstuce.textContent = infos.astuce;
-}
-}
-}
-renderer.domElement.addEventListener("click", detecterToucher3D);
-renderer.domElement.addEventListener("touchstart", detecterToucher3D, { passive: true });
-// Adaptation automatique si l'écran est redimensionné
-window.addEventListener("resize", function() {
-if (!conteneur) return;
-camera.aspect = conteneur.clientWidth / conteneur.clientHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(conteneur.clientWidth, conteneur.clientHeight);
-});
-// Boucle d'animation 60 FPS
-function animer() {
-requestAnimationFrame(animer);
-if (controls) controls.update();
-renderer.render(scene, camera);
-}
-animer();
-}
-initialiserAnatomie3D();
+initialiserAtlasAnatomique();

@@ -73,42 +73,78 @@
         </section>
 
         <main class="conteneur">
-                     <!-- Section Atlas Anatomique Interactif en 3D -->
-         <section id="section-anatomie3d" class="bloc-section">
-             <div class="entete-section">
-                 <h2>🦴 Atlas Anatomique 3D Interactif</h2>
-                 <p>Faites glisser pour tourner le corps à 360° et touchez un os, muscle ou organe pour voir sa fiche.</p>
-             </div>
+                               <!-- Section Atlas Anatomique Interactif -->
+            <section id="section-anatomie3d" class="bloc-section">
+                <div class="entete-section">
+                    <h2>🦴 Atlas Anatomique Interactif (Corps Humain)</h2>
+                    <p>Touchez un os, un muscle ou un organe pour afficher son nom et son explication médicale.</p>
+                </div>
 
-             <!-- Filtres de couches anatomiques -->
-             <div class="filtres-3d">
-                 <button type="button" class="btn-couche-3d actif" data-couche="tout">🧍 Corps Complet</button>
-                 <button type="button" class="btn-couche-3d" data-couche="os">🦴 Ostéologie (Os)</button>
-                 <button type="button" class="btn-couche-3d" data-couche="muscle">💪 Myologie (Muscles)</button>
-                 <button type="button" class="btn-couche-3d" data-couche="organe">🫀 Splanchnologie (Organes)</button>
-             </div>
+                <!-- Filtres de couches anatomiques -->
+                <div class="filtres-3d">
+                    <button type="button" class="btn-couche-3d actif" data-couche="tout">🧍 Corps Complet</button>
+                    <button type="button" class="btn-couche-3d" data-couche="os">🦴 Ostéologie (Os)</button>
+                    <button type="button" class="btn-couche-3d" data-couche="muscle">💪 Myologie (Muscles)</button>
+                    <button type="button" class="btn-couche-3d" data-couche="organe">🫀 Splanchnologie (Organes)</button>
+                </div>
 
-             <div class="grille-atlas-3d">
-                 <!-- Scène 3D interactive -->
-                 <div id="conteneurCanvas3D" class="boite-canvas-3d">
-                     <span class="indication-3d">👆 Glisser : Tourner • Toucher : Inspecter</span>
-                 </div>
+                <div class="grille-atlas-3d">
+                    <!-- Corps Humain Interactif (100% hors ligne) -->
+                    <div class="boite-canvas-3d" style="display: flex; justify-content: center; align-items: center;">
+                        <svg id="svgCorpsHumain" viewBox="0 0 300 520" style="height: 92%; max-width: 100%; cursor: pointer;">
+                            <!-- Silhouette du corps -->
+                            <g fill="#334155" stroke="#475569" stroke-width="2">
+                                <circle cx="150" cy="52" r="32"/>
+                                <rect x="136" y="82" width="28" height="24" rx="8"/>
+                                <path d="M95,108 Q150,98 205,108 L195,255 Q150,268 105,255 Z"/>
+                                <path d="M95,112 L58,235 Q55,248 68,250 L98,145 Z"/>
+                                <path d="M205,112 L242,235 Q245,248 232,250 L202,145 Z"/>
+                                <path d="M108,255 L98,485 Q115,495 132,485 L145,280 Z"/>
+                                <path d="M192,255 L202,485 Q185,495 168,485 L155,280 Z"/>
+                            </g>
 
-                 <!-- Fiche explicative de la structure touchée -->
-                 <div class="fiche-info-3d">
-                     <span id="badgeCategorie3D" class="badge">Structure Anatomique</span>
-                     <h3 id="titreStructure3D" style="margin: 10px 0;">Touchez une structure sur le modèle 3D</h3>
-                     <p id="descStructure3D" style="line-height: 1.6;">
-                         Cliquez ou appuyez directement sur le crâne, la cage thoracique, le cœur, les poumons, le foie, l'humérus, le fémur ou les muscles pour afficher leur description médicale complète.
-                     </p>
-                     <div id="astuceStructure3D" class="astuce-examen" style="display: none;">
-                         <strong>💡 Repère clinique UNIKIN :</strong>
-                         <span id="texteAstuce3D"></span>
-                     </div>
-                 </div>
-             </div>
-         </section>
+                            <!-- OSTÉOLOGIE (OS) -->
+                            <g class="couche-anatomie" data-type="os">
+                                <circle class="zone-anat" data-id="crane" cx="150" cy="50" r="26" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+                                <rect class="zone-anat" data-id="rachis" x="144" y="86" width="12" height="165" rx="5" fill="#e2e8f0" stroke="#94a3b8"/>
+                                <rect class="zone-anat" data-id="humerus" x="68" y="118" width="12" height="75" rx="6" transform="rotate(14 74 155)" fill="#f8fafc" stroke="#94a3b8"/>
+                                <rect class="zone-anat" data-id="femur_d" x="115" y="265" width="15" height="105" rx="7" transform="rotate(4 122 315)" fill="#f8fafc" stroke="#94a3b8"/>
+                                <rect class="zone-anat" data-id="femur_g" x="170" y="265" width="15" height="105" rx="7" transform="rotate(-4 177 315)" fill="#f8fafc" stroke="#94a3b8"/>
+                            </g>
 
+                            <!-- MYOLOGIE (MUSCLES) -->
+                            <g class="couche-anatomie" data-type="muscle">
+                                <path class="zone-anat" data-id="pectoral" d="M104,114 Q146,114 146,154 Q112,158 104,132 Z" fill="#dc2626" opacity="0.88"/>
+                                <ellipse class="zone-anat" data-id="biceps" cx="222" cy="162" rx="11" ry="28" transform="rotate(-14 222 162)" fill="#dc2626" opacity="0.88"/>
+                                <ellipse class="zone-anat" data-id="quadriceps" cx="122" cy="318" rx="15" ry="44" transform="rotate(4 122 318)" fill="#dc2626" opacity="0.85"/>
+                            </g>
+
+                            <!-- SPLANCHNOLOGIE (ORGANES) -->
+                            <g class="couche-anatomie" data-type="organe">
+                                <ellipse class="zone-anat" data-id="cerveau" cx="150" cy="46" rx="20" ry="16" fill="#fda4af"/>
+                                <ellipse class="zone-anat" data-id="poumon_d" cx="127" cy="148" rx="18" ry="32" fill="#f472b6" opacity="0.9"/>
+                                <ellipse class="zone-anat" data-id="poumon_g" cx="173" cy="148" rx="17" ry="32" fill="#f472b6" opacity="0.9"/>
+                                <path class="zone-anat" data-id="coeur" d="M150,142 C158,132 172,142 156,166 C142,152 142,135 150,142 Z" fill="#991b1b" stroke="#fecdd3" stroke-width="1.5"/>
+                                <path class="zone-anat" data-id="foie" d="M112,188 L162,188 Q145,212 112,206 Z" fill="#92400e"/>
+                            </g>
+                        </svg>
+                        <span class="indication-3d">👆 Touchez un os, muscle ou organe</span>
+                    </div>
+
+                    <!-- Fiche explicative de la structure touchée -->
+                    <div class="fiche-info-3d">
+                        <span id="badgeCategorie3D" class="badge">Structure Anatomique</span>
+                        <h3 id="titreStructure3D" style="margin: 10px 0;">Touchez une structure sur le corps</h3>
+                        <p id="descStructure3D" style="line-height: 1.6;">
+                            Appuyez directement sur le cerveau, le crâne, les poumons, le cœur, le foie, l'humérus, le fémur ou les muscles pour afficher leur description médicale.
+                        </p>
+                        <div id="astuceStructure3D" class="astuce-examen" style="display: none;">
+                            <strong>💡 Repère clinique UNIKIN :</strong>
+                            <span id="texteAstuce3D"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <!-- Section Catalogue des Cours & PDF -->
             <section id="section-cours" class="bloc-section">
                 <div class="entete-section">
@@ -364,12 +400,7 @@ au moral.</span> </div>
             </div>
         </div>
     </div>
-<script src="https://cloudflare.com"></script>
-<script src="script.js"></script>
-<script src="https://cloudflare.com"></script>
-<script src="https://jsdelivr.net"></script>
-<script src="script.js"></script>
-
+    <script src="https://cloudflare.com"></script>
     <script src="script.js"></script>
 </body>
 </html>
