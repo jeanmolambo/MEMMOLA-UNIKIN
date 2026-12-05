@@ -2157,3 +2157,101 @@ window.addEventListener("beforeinstallprompt", function(e) {
         btnInstallerApp.style.display = "inline-block";
     }
 });
+// =========================================================
+// 10. MINUTEUR DE BLOCUS POMODORO (25 MIN ÉTUDE / 5 MIN PAUSE)
+// =========================================================
+const affichageChrono = document.getElementById("affichageChrono");
+const etatSessionPomodoro = document.getElementById("etatSessionPomodoro");
+const compteurSessionsJour = document.getElementById("compteurSessionsJour");
+const btnDemarrerChrono = document.getElementById("btnDemarrerChrono");
+const btnPauseChrono = document.getElementById("btnPauseChrono");
+const btnResetChrono = document.getElementById("btnResetChrono");
+
+let secondesRestantes = 25 * 60;
+let intervalleChrono = null;
+let estEnPause = false;
+let sessionsTerminees = 0;
+
+try {
+    sessionsTerminees = parseInt(localStorage.getItem("medmola_sessions_blocus")) || 0;
+} catch (err) {}
+
+function actualiserAffichageChrono() {
+    if (!affichageChrono) return;
+    const minutes = Math.floor(secondesRestantes / 60);
+    const secondes = secondesRestantes % 60;
+    const minStr = minutes < 10 ? "0" + minutes : minutes;
+    const secStr = secondes < 10 ? "0" + secondes : secondes;
+    affichageChrono.textContent = minStr + ":" + secStr;
+
+    if (compteurSessionsJour) {
+        compteurSessionsJour.textContent = "🔥 " + sessionsTerminees + (sessionsTerminees > 1 ? " sessions terminées" : " session terminée");
+    }
+}
+
+if (btnDemarrerChrono) {
+    btnDemarrerChrono.addEventListener("click", function() {
+        if (intervalleChrono) return;
+
+        intervalleChrono = setInterval(function() {
+            if (secondesRestantes > 0) {
+                secondesRestantes--;
+                actualiserAffichageChrono();
+            } else {
+                clearInterval(intervalleChrono);
+                intervalleChrono = null;
+
+                if (!estEnPause) {
+                    // Fin des 25 minutes d'étude -> Son joyeux + passage en pause de 5 min
+                    sessionsTerminees++;
+                    try { localStorage.setItem("medmola_sessions_blocus", sessionsTerminees); } catch (err) {}
+                    if (typeof jouerSonJoyeuxKinshasa === "function") jouerSonJoyeuxKinshasa(false);
+                    alert("🎉 Bravo ! 25 minutes de blocus terminées. Prends 5 minutes de pause !");
+
+                    estEnPause = true;
+                    secondesRestantes = 5 * 60;
+                    if (etatSessionPomodoro) {
+                        etatSessionPomodoro.textContent = "☕ Pause (5 min)";
+                        etatSessionPomodoro.style.backgroundColor = "#dcfce7";
+                        etatSessionPomodoro.style.color = "#15803d";
+                    }
+                } else {
+                    // Fin des 5 minutes de pause -> Retour à l'étude
+                    alert("⏰ La pause est finie ! Prêt pour une nouvelle session de 25 minutes ?");
+                    estEnPause = false;
+                    secondesRestantes = 25 * 60;
+                    if (etatSessionPomodoro) {
+                        etatSessionPomodoro.textContent = "Session d'étude";
+                        etatSessionPomodoro.style.backgroundColor = "#fef3c7";
+                        etatSessionPomodoro.style.color = "#b45309";
+                    }
+                }
+                actualiserAffichageChrono();
+            }
+        }, 1000);
+    });
+}
+
+if (btnPauseChrono) {
+    btnPauseChrono.addEventListener("click", function() {
+        clearInterval(intervalleChrono);
+        intervalleChrono = null;
+    });
+}
+
+if (btnResetChrono) {
+    btnResetChrono.addEventListener("click", function() {
+        clearInterval(intervalleChrono);
+        intervalleChrono = null;
+        estEnPause = false;
+        secondesRestantes = 25 * 60;
+        if (etatSessionPomodoro) {
+            etatSessionPomodoro.textContent = "Session d'étude";
+            etatSessionPomodoro.style.backgroundColor = "#fef3c7";
+            etatSessionPomodoro.style.color = "#b45309";
+        }
+        actualiserAffichageChrono();
+    });
+}
+
+actualiserAffichageChrono();

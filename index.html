@@ -135,7 +135,23 @@
                     </div>
                     <div id="resultatChimie" class="boite-resultat-outil" style="background-color: #e0f2fe; color: #0369a1; line-height: 1.6;"></div>
                 </div>
+                <!-- Outil 4 : Minuteur de Blocus Pomodoro (Focus Étudiant) -->
+                <div class="carte-outil" style="border-top: 4px solid #f59e0b;">
+                    <h2>⏱️ Mode Blocus UNIKIN (Focus)</h2>
+                    <p class="sous-texte-outil">25 min de concentration maximale, 5 min de pause.</p>
+                    
+                    <div style="text-align: center; margin: 14px 0;">
+                        <span id="etatSessionPomodoro" class="badge" style="background-color: #fef3c7; color: #b45309;">Session d'étude</span>
+                        <div id="affichageChrono" style="font-size: 42px; font-weight: 900; margin: 10px 0; font-variant-numeric: tabular-nums;">25:00</div>
+                        <p id="compteurSessionsJour" style="font-size: 13px; font-weight: bold; color: #0d9488; margin: 0;">🔥 0 session terminée</p>
+                    </div>
 
+                    <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                        <button type="button" id="btnDemarrerChrono">▶️ Démarrer</button>
+                        <button type="button" id="btnPauseChrono" style="background-color: #64748b;">⏸️ Pause</button>
+                        <button type="button" id="btnResetChrono" class="btn-deco">🔄 Réinitialiser</button>
+                    </div>
+                </div>
                 <!-- Outil 3 : Bloc-Notes Personnel d'Auditoire -->
                 <div class="carte-outil">
                     <h2>📝 Mes Notes d'Auditoire & Stage</h2>
