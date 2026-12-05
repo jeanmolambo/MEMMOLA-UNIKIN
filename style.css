@@ -1170,3 +1170,62 @@ body.mode-sombre .carte-video {
         height: 40px;
     }
 }
+/* ================= FLASHCARDS (CARTES MÉMOIRE 3D) ================= */
+.conteneur-flashcard {
+    max-width: 600px;
+    margin: 0 auto;
+    perspective: 1000px;
+}
+
+.flashcard {
+    width: 100%;
+    min-height: 220px;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.flashcard.retournee {
+    transform: rotateY(180deg);
+}
+
+.flashcard-face {
+    position: absolute;
+    width: 100%;
+    min-height: 220px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-top: 5px solid #0d9488;
+}
+
+.flashcard-verso {
+    transform: rotateY(180deg);
+    background-color: #f0fdf4;
+    border-top-color: #16a34a;
+}
+
+.controles-flashcard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+body.mode-sombre .flashcard-face {
+    background-color: #1e293b;
+    color: #f1f5f9;
+}
+
+body.mode-sombre .flashcard-verso {
+    background-color: #064e3b;
+}

@@ -2255,3 +2255,99 @@ if (btnResetChrono) {
 }
 
 actualiserAffichageChrono();
+// =========================================================
+// 11. FLASHCARDS INTERACTIVES & PARTAGE WHATSAPP / QR CODE
+// =========================================================
+const listeFlashcards = [
+    {
+        matiere: "Splanchnologie Thoracique",
+        recto: "Quelles sont les limites du médiastin ?",
+        verso: "En avant : le sternum. En arrière : le rachis thoracique (T1–T12). Latéralement : les plèvres médiastinales. En bas : le diaphragme."
+    },
+    {
+        matiere: "Physiologie",
+        recto: "Quelle est la formule de la Pression Artérielle (PA) ?",
+        verso: "PA = Débit Cardiaque (DC) × Résistances Périphériques Totales (RPT), avec DC = Fréquence Cardiaque × Volume d'Éjection Systolique."
+    },
+    {
+        matiere: "Sémiologie",
+        recto: "Quels sont les 4 temps de l'examen physique clinique ?",
+        verso: "1. Inspection — 2. Palpation — 3. Percussion — 4. Auscultation."
+    },
+    {
+        matiere: "Pathologie Tropicale",
+        recto: "Quels sont les 3 signes de la triade méningée ?",
+        verso: "1. Céphalées intenses — 2. Vomissements en jet (sans effort) — 3. Raideur de nuque (signes de Kernig et Brudzinski)."
+    },
+    {
+        matiere: "Biochimie",
+        recto: "Quel est le rôle principal de l'enzyme Héxokinase / Glucokinase ?",
+        verso: "Elle catalyse la première étape de la glycolyse : la phosphorylation du Glucose en Glucose-6-Phosphate (consomme 1 ATP)."
+    },
+    {
+        matiere: "Ostéologie",
+        recto: "Quels nerfs sont directement exposés lors d'une fracture de l'humérus ?",
+        verso: "Col chirurgical : nerf axillaire. Diaphyse (sillon radial) : nerf radial. Épicondyle médial : nerf ulnaire."
+    }
+];
+
+let indexFlashcard = 0;
+const carteFlashcard = document.getElementById("carteFlashcard");
+const badgeFlashcard = document.getElementById("badgeFlashcard");
+const questionFlashcard = document.getElementById("questionFlashcard");
+const reponseFlashcard = document.getElementById("reponseFlashcard");
+const compteurFlashcard = document.getElementById("compteurFlashcard");
+const btnFlashcardPrec = document.getElementById("btnFlashcardPrec");
+const btnFlashcardSuiv = document.getElementById("btnFlashcardSuiv");
+
+function afficherFlashcard() {
+    if (!carteFlashcard || !questionFlashcard) return;
+    carteFlashcard.classList.remove("retournee");
+
+    const fc = listeFlashcards[indexFlashcard];
+    if (badgeFlashcard) badgeFlashcard.textContent = fc.matiere;
+    questionFlashcard.textContent = fc.recto;
+    if (reponseFlashcard) reponseFlashcard.textContent = fc.verso;
+    if (compteurFlashcard) compteurFlashcard.textContent = (indexFlashcard + 1) + " / " + listeFlashcards.length;
+}
+
+if (carteFlashcard) {
+    carteFlashcard.addEventListener("click", function() {
+        carteFlashcard.classList.toggle("retournee");
+    });
+}
+
+if (btnFlashcardPrec) {
+    btnFlashcardPrec.addEventListener("click", function() {
+        indexFlashcard = (indexFlashcard - 1 + listeFlashcards.length) % listeFlashcards.length;
+        afficherFlashcard();
+    });
+}
+
+if (btnFlashcardSuiv) {
+    btnFlashcardSuiv.addEventListener("click", function() {
+        indexFlashcard = (indexFlashcard + 1) % listeFlashcards.length;
+        afficherFlashcard();
+    });
+}
+
+afficherFlashcard();
+
+// Génération automatique du QR Code officiel + Partage WhatsApp
+const imageQrCode = document.getElementById("imageQrCodeMedmola");
+const btnPartagerWhatsApp = document.getElementById("btnPartagerWhatsApp");
+const lienOfficielSite = window.location.href.startsWith("http")
+    ? window.location.href.split("#")[0]
+    : "https://github.com";
+
+if (imageQrCode) {
+    imageQrCode.src = "https://qrserver.com" + encodeURIComponent(lienOfficielSite);
+}
+
+if (btnPartagerWhatsApp) {
+    btnPartagerWhatsApp.addEventListener("click", function() {
+        const message = "🩺 *MEDMOLA — Faculté de Médecine UNIKIN* 🇨🇩\n\nAccédez gratuitement aux syllabi PDF, vidéos de cours, flashcards, QCM corrigés et calculateurs médicaux (installable sur téléphone) :\n👉 " + lienOfficielSite;
+        const urlWhatsApp = "https://whatsapp.com" + encodeURIComponent(message);
+        window.open(urlWhatsApp, "_blank");
+    });
+}
