@@ -1969,12 +1969,83 @@ const listeVideos = [
         fichierVideo: "videos/oesophage.mp4"
     },
     {
+        titre: "anatomie tete et cou",
+        promo: "B2",
+        duree: "3 min",
+        description: "Differentes regions de la tete et cou.",
+        fichierVideo: "videos/anatomie tete et cou.mp4"
+    },
+     {
+        titre: "cerveau",
+        promo: "B2",
+        duree: "10 min",
+        description: "les differnts lobes.",
+        fichierVideo: "videos/cerveeau.mp4"
+    },
+    {
+        titre: "cerveau et signaux",
+        promo: "B2",
+        duree: "7 min",
+        description: "Differentes regions de la tete et cou.",
+        fichierVideo: "videos/cerveau et signaux.mp4"
+    },
+     {
+        titre: "cou",
+        promo: "B2",
+        duree: "4 min",
+        description: "dfiferentes region du cou.",
+        fichierVideo: "videos/cou.mp4"
+    },
+     {
+        titre: "Foie",
+        promo: "B2",
+        duree: "8 min",
+        description: "structure, rapports, confuguration ext et int.",
+        fichierVideo: "videos/foie.mp4"
+    },
+    {
+        titre: "Differents types de recepteurs",
+        promo: "B2",
+        duree: "6 min",
+        description: "structure, rapports, confuguration ext et int.",
+        fichierVideo: "videos/types des recepteurs.mp4"
+    },
+    {
+        titre: "Les muscles",
+        promo: "B1",
+        duree: "29 min",
+        description: "tous les muscles en quelques munites.",
+        fichierVideo: "videos/les muscles.mp4"
+    },
+    {
+        titre: "Position anatomique",
+        promo: "B1",
+        duree: "7 min",
+        description: "position anatomique, plans, axes.",
+        fichierVideo: "videos/position anatomique.mp4"
+    },
+    {
+        titre: "les os de la tete",
+        promo: "B2",
+        duree: "3 min",
+        description: "tous les os de la tete.",
+        fichierVideo: "videos/les os de la tete.mp4"
+    },
+     {
+        titre: "mitochondrie",
+        promo: "B2",
+        duree: "5 min",
+        description: "role de la mitochondrie; la respiration cellulaire.",
+        fichierVideo: "videos/mitochondrie.mp4"
+    },
+    {
         titre: "Appareil cardio-vasculair",
         promo: "B2",
         duree: "3,55 min",
         description: "comprendre pas à pas l'anatomie.",
         fichierVideo: "videos/anatomie 1.mp4"
     }
+   
 ];
 
 const grilleVideos = document.getElementById("grilleVideos");
