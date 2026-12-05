@@ -322,11 +322,14 @@ if (rechercheCours) rechercheCours.addEventListener("input", afficherCours);
 if (filtrePromotion) filtrePromotion.addEventListener("change", afficherCours);
 if (filtreEtatRevision) filtreEtatRevision.addEventListener("change", afficherCours);
 // =========================================================
-// 3. LECTURE UNIVERSELLE DU PDF (PC & TÉLÉPHONE SANS TÉLÉCHARGEMENT)
+// 3. LECTURE INTELLIGENTE DU PDF (PC NATIF + MOBILE PDF.JS)
 // =========================================================
 const fenetreCours = document.getElementById("fenetreCours");
 const btnFermerModale = document.getElementById("btnFermerModale");
 const btnMarquerRevise = document.getElementById("btnMarquerRevise");
+
+const visionneuseIframe = document.getElementById("visionneusePdf");
+const barrePdfMobile = document.getElementById("barrePdfMobile");
 const canvasPdf = document.getElementById("canvasPdfMobile");
 const infoPagePdf = document.getElementById("infoPagePdf");
 const btnPagePrec = document.getElementById("btnPagePrec");
@@ -345,17 +348,11 @@ function afficherPagePdf(numPage) {
     infoPagePdf.textContent = "Page " + numPage + " / " + documentPdfCharge.numPages;
 
     documentPdfCharge.getPage(numPage).then(function(page) {
-        const echelle = 1.5;
-        const viewport = page.getViewport({ scale: echelle });
+        const viewport = page.getViewport({ scale: 1.4 });
         const contexte = canvasPdf.getContext("2d");
-
         canvasPdf.height = viewport.height;
         canvasPdf.width = viewport.width;
-
-        page.render({
-            canvasContext: contexte,
-            viewport: viewport
-        });
+        page.render({ canvasContext: contexte, viewport: viewport });
     });
 }
 
@@ -414,23 +411,44 @@ function ouvrirFicheCours(cours) {
     actualiserBoutonRevision();
     if (fenetreCours) fenetreCours.style.display = "flex";
 
-    // Charger le PDF directement dans la page (compatible mobile & hors ligne)
-    documentPdfCharge = null;
-    numeroPageActuelle = 1;
-    if (infoPagePdf) infoPagePdf.textContent = "Chargement du PDF...";
+    const estMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    if (window.pdfjsLib) {
+    if (estMobile && window.pdfjsLib && window.location.protocol.startsWith("http")) {
+        // Mode Téléphone en ligne : affichage page par page via PDF.js
+        if (visionneuseIframe) visionneuseIframe.style.display = "none";
+        if (barrePdfMobile) barrePdfMobile.style.display = "flex";
+        if (canvasPdf) canvasPdf.style.display = "block";
+
+        documentPdfCharge = null;
+        numeroPageActuelle = 1;
+        infoPagePdf.textContent = "Chargement...";
+
         pdfjsLib.getDocument(cours.fichierPdf).promise.then(function(pdf) {
             documentPdfCharge = pdf;
             afficherPagePdf(1);
         }).catch(function() {
-            if (infoPagePdf) infoPagePdf.textContent = "Utilisez le bouton Télécharger ci-dessous.";
+            // Si le fichier PDF est introuvable ou bloqué, basculer sur l'iframe
+            if (barrePdfMobile) barrePdfMobile.style.display = "none";
+            if (canvasPdf) canvasPdf.style.display = "none";
+            if (visionneuseIframe) {
+                visionneuseIframe.style.display = "block";
+                visionneuseIframe.src = cours.fichierPdf;
+            }
         });
+    } else {
+        // Mode Ordinateur : affichage natif instantané
+        if (barrePdfMobile) barrePdfMobile.style.display = "none";
+        if (canvasPdf) canvasPdf.style.display = "none";
+        if (visionneuseIframe) {
+            visionneuseIframe.style.display = "block";
+            visionneuseIframe.src = cours.fichierPdf;
+        }
     }
 }
 
 function fermerFicheCours() {
     if (fenetreCours) fenetreCours.style.display = "none";
+    if (visionneuseIframe) visionneuseIframe.src = "";
     documentPdfCharge = null;
     coursOuvertActuel = null;
 }
@@ -441,7 +459,6 @@ if (fenetreCours) {
         if (e.target === fenetreCours) fermerFicheCours();
     });
 }
-
 // =========================================================
 // 5. QCM MÉDICAL COMPLET AVEC CHOIX DE LA MATIÈRE
 // =========================================================
@@ -1704,7 +1721,7 @@ function chargerQuestion() {
     titre.textContent = "🧠 QCM Médical (" + matiereActuelle + ")";
 
     const selectMatiere = document.createElement("select");
-    const matieres = ["Toutes", "Anatomie", "Biochimie", "Physiologie", "Pathologie Tropicale"];
+    const matieres = ["Toutes", "Splanchnologie digestive", "Biologie moléculaire", "Splanchnologie thoracique", "Splanchnologie urogénitale", "Splanchnologie maxillo-faciale", "Histologie", "Histologie spéciale", "Anatomie", "Biochimie", "Physiologie", "Bio animaele", "Pathologie Tropicale"];
     matieres.forEach(function(m) {
         const option = document.createElement("option");
         option.value = m;
@@ -1980,7 +1997,7 @@ const listeVideos = [
         promo: "B2",
         duree: "10 min",
         description: "les differnts lobes.",
-        fichierVideo: "videos/cerveeau.mp4"
+        fichierVideo: "videos/cerveau.mp4"
     },
     {
         titre: "cerveau et signaux",

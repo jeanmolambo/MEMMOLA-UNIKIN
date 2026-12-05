@@ -40,7 +40,7 @@
              <div class="bloc-titre-hero">
                  <img src="images/unikin2.png" alt="Blason UNIKIN" class="img-hero-titre">
                  <h1 class="titre-hero-anime">Bienvenue sur MEDMOLA</h1>
-                 <img src="images/stetho.png" alt="Stéthoscope" class="img-hero-titre">
+                 <img src="images/stestho.png" alt="Stéthoscope" class="img-hero-titre">
              </div>
              <p><small style="color: #ab1989; font-weight: bold;">Votre bibliothèque numérique médicale hors ligne : consultez vos syllabus PDF intégrés, révisez les points clés d'examen et testez vos connaissances.</p></small>
              <div class="hero-boutons">
@@ -74,7 +74,7 @@
             <!-- Section Catalogue des Cours & PDF -->
             <section id="section-cours" class="bloc-section">
                 <div class="entete-section">
-                    <h2>📚 Bibliothèque des syllabi (PDF)</h2>
+                    <h2>📚 Bibliothèque des Syllabus(PDF)</h2>
                     <p>Cliquez sur un module pour lire le PDF directement sur la page.</p>
                 </div>
 
@@ -251,14 +251,18 @@ au moral.</span> </div>
                 <span id="modaleAstuce"></span>
             </div>
 
-           <div class="lecteur-pdf-conteneur">
-    <div class="controles-pdf-mobile">
-        <button type="button" id="btnPagePrec">◀ Précédente</button>
-        <span id="infoPagePdf">Chargement du syllabus...</span>
-        <button type="button" id="btnPageSuiv">Suivante ▶</button>
-    </div>
-    <canvas id="canvasPdfMobile"></canvas>
-</div>
+                      <div class="lecteur-pdf-conteneur">
+                <!-- Contrôles pour téléphone -->
+                <div id="barrePdfMobile" class="controles-pdf-mobile" style="display: none;">
+                    <button type="button" id="btnPagePrec">◀ Précédente</button>
+                    <span id="infoPagePdf">Page 1</span>
+                    <button type="button" id="btnPageSuiv">Suivante ▶</button>
+                </div>
+                <canvas id="canvasPdfMobile" style="display: none;"></canvas>
+
+                <!-- Lecteur natif rapide pour ordinateur -->
+                <iframe id="visionneusePdf" src="" width="100%" height="460px" title="Lecture du syllabus PDF" style="border: none; display: block;"></iframe>
+            </div>
             <div class="actions-pdf">
                 <button type="button" id="btnMarquerRevise" class="btn-pdf btn-revision">✅ Marquer comme révisé</button>
                 <a id="lienOuvrirPdf" href="#" target="_blank" class="btn-pdf ouvrir">↗️ Plein écran</a>
