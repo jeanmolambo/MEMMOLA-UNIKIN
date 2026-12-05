@@ -24,6 +24,7 @@
             <div class="nav-liens">
                 <a href="#accueil">Accueil</a>
                 <a href="#section-flashcards">Flashcards</a>
+                <a href="#section-anatomie3d">Anatomie 3D</a>
                 <a href="#section-cours">Syllabus PDF</a>
                 <a href="#section-quiz">QCM</a>
                 <a href="#section-outils">Outils & Notes</a>
@@ -72,6 +73,42 @@
         </section>
 
         <main class="conteneur">
+                     <!-- Section Atlas Anatomique Interactif en 3D -->
+         <section id="section-anatomie3d" class="bloc-section">
+             <div class="entete-section">
+                 <h2>🦴 Atlas Anatomique 3D Interactif</h2>
+                 <p>Faites glisser pour tourner le corps à 360° et touchez un os, muscle ou organe pour voir sa fiche.</p>
+             </div>
+
+             <!-- Filtres de couches anatomiques -->
+             <div class="filtres-3d">
+                 <button type="button" class="btn-couche-3d actif" data-couche="tout">🧍 Corps Complet</button>
+                 <button type="button" class="btn-couche-3d" data-couche="os">🦴 Ostéologie (Os)</button>
+                 <button type="button" class="btn-couche-3d" data-couche="muscle">💪 Myologie (Muscles)</button>
+                 <button type="button" class="btn-couche-3d" data-couche="organe">🫀 Splanchnologie (Organes)</button>
+             </div>
+
+             <div class="grille-atlas-3d">
+                 <!-- Scène 3D interactive -->
+                 <div id="conteneurCanvas3D" class="boite-canvas-3d">
+                     <span class="indication-3d">👆 Glisser : Tourner • Toucher : Inspecter</span>
+                 </div>
+
+                 <!-- Fiche explicative de la structure touchée -->
+                 <div class="fiche-info-3d">
+                     <span id="badgeCategorie3D" class="badge">Structure Anatomique</span>
+                     <h3 id="titreStructure3D" style="margin: 10px 0;">Touchez une structure sur le modèle 3D</h3>
+                     <p id="descStructure3D" style="line-height: 1.6;">
+                         Cliquez ou appuyez directement sur le crâne, la cage thoracique, le cœur, les poumons, le foie, l'humérus, le fémur ou les muscles pour afficher leur description médicale complète.
+                     </p>
+                     <div id="astuceStructure3D" class="astuce-examen" style="display: none;">
+                         <strong>💡 Repère clinique UNIKIN :</strong>
+                         <span id="texteAstuce3D"></span>
+                     </div>
+                 </div>
+             </div>
+         </section>
+
             <!-- Section Catalogue des Cours & PDF -->
             <section id="section-cours" class="bloc-section">
                 <div class="entete-section">
@@ -328,6 +365,9 @@ au moral.</span> </div>
         </div>
     </div>
 <script src="https://cloudflare.com"></script>
+<script src="script.js"></script>
+<script src="https://cloudflare.com"></script>
+<script src="https://jsdelivr.net"></script>
 <script src="script.js"></script>
 
     <script src="script.js"></script>
