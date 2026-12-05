@@ -2373,6 +2373,12 @@ const baseAnatomie = {
         description: "Empilement de 33 à 34 vertèbres (7 cervicales, 12 thoraciques, 5 lombaires, sacrum et coccyx) protégeant la moelle épinière.",
         astuce: "La ponction lombaire se réalise entre L3-L4 ou L4-L5 (ligne bi-iliaque) sous le cône terminal."
     },
+        thorax_os: {
+        categorie: "Ostéologie (Thorax)",
+        nom: "Cage Thoracique (Côtes & Sternum)",
+        description: "Ensemble ostéo-cartilagineux formé par les 12 paires de côtes, le sternum en avant et les vertèbres thoraciques en arrière.",
+        astuce: "La ponction pleurale se pratique toujours au bord supérieur de la côte inférieure pour éviter le paquet vasculo-nerveux intercostal."
+    },
     humerus: {
         categorie: "Ostéologie (Membre Supérieur)",
         nom: "Humérus Droit",
